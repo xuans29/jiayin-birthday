@@ -19,14 +19,8 @@
       --cream: #fffdf6;
       --shadow: rgba(45, 42, 50, 0.15);
     }
-    * {
-      box-sizing: border-box;
-    }
-    html,
-    body {
-      min-height: 100%;
-      margin: 0;
-    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
     body {
       min-height: 100svh;
       overflow-x: hidden;
@@ -34,9 +28,7 @@
       background-color: var(--paper);
       font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
     }
-    button {
-      font: inherit;
-    }
+    button, input { font: inherit; }
     .page {
       position: relative;
       isolation: isolate;
@@ -49,8 +41,7 @@
       padding: clamp(28px, 6vh, 70px) 20px 32px;
       overflow: hidden;
     }
-    .page::before,
-    .page::after {
+    .page::before, .page::after {
       position: absolute;
       z-index: -2;
       width: min(42vw, 520px);
@@ -59,16 +50,8 @@
       content: "";
       opacity: 0.1;
     }
-    .page::before {
-      top: -24vw;
-      left: -12vw;
-      background: var(--coral);
-    }
-    .page::after {
-      right: -18vw;
-      bottom: -25vw;
-      background: var(--teal);
-    }
+    .page::before { top: -24vw; left: -12vw; background: var(--coral); }
+    .page::after { right: -18vw; bottom: -25vw; background: var(--teal); }
     .stripe {
       position: fixed;
       z-index: -1;
@@ -76,14 +59,7 @@
       left: 0;
       width: 100%;
       height: 9px;
-      background: linear-gradient(
-        90deg,
-        var(--coral) 0 20%,
-        var(--yellow) 20% 40%,
-        var(--teal) 40% 60%,
-        var(--pink) 60% 80%,
-        var(--green) 80% 100%
-      );
+      background: linear-gradient(90deg, var(--coral) 0 20%, var(--yellow) 20% 40%, var(--teal) 40% 60%, var(--pink) 60% 80%, var(--green) 80% 100%);
     }
     .content {
       display: grid;
@@ -112,12 +88,8 @@
       overflow-wrap: anywhere;
       word-break: break-all;
     }
-    h1 span {
-      color: var(--coral);
-    }
-    .mobile-break {
-      display: none;
-    }
+    h1 span { color: var(--coral); }
+    .mobile-break { display: none; }
     .wish {
       width: min(100%, 580px);
       max-width: 580px;
@@ -155,12 +127,8 @@
       filter: drop-shadow(0 18px 16px var(--shadow));
       animation: arrive 0.75s cubic-bezier(0.18, 0.75, 0.25, 1.25) both;
     }
-    .cake-stage.is-hidden {
-      display: none;
-    }
-    .cake-stage.revealed {
-      animation: reveal-cake 0.8s cubic-bezier(0.18, 0.75, 0.25, 1.25) both;
-    }
+    .cake-stage.is-hidden { display: none; }
+    .cake-stage.revealed { animation: reveal-cake 0.8s cubic-bezier(0.18, 0.75, 0.25, 1.25) both; }
     .plate {
       position: absolute;
       bottom: 4px;
@@ -194,8 +162,7 @@
       border-bottom: 4px solid var(--ink);
       background: var(--cream);
     }
-    .icing::before,
-    .icing::after {
+    .icing::before, .icing::after {
       position: absolute;
       top: 30px;
       width: 42px;
@@ -277,9 +244,7 @@
       transform: translateX(-50%) translateY(12px) scale(0.2);
       animation: none;
     }
-    .candle-button.out .smoke {
-      animation: smoke 1.8s ease-out;
-    }
+    .candle-button.out .smoke { animation: smoke 1.8s ease-out; }
     .hint {
       margin: 3px 0 18px;
       color: #777078;
@@ -287,11 +252,7 @@
       line-height: 1.5;
       letter-spacing: 0;
     }
-    .hint[hidden],
-    .action[hidden],
-    .signature[hidden] {
-      display: none;
-    }
+    .hint[hidden], .action[hidden], .signature[hidden] { display: none; }
     .action:disabled {
       cursor: wait;
       opacity: 0.64;
@@ -317,18 +278,11 @@
       transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s;
       touch-action: manipulation;
     }
-    .action:hover {
-      background: #de4947;
-      transform: translate(-1px, -1px);
-      box-shadow: 7px 7px 0 var(--ink);
-    }
-    .action:active {
-      transform: translate(4px, 4px);
-      box-shadow: 1px 1px 0 var(--ink);
-    }
-    .action:focus-visible,
-    .candle-button:focus-visible {
+    .action:hover { background: #de4947; transform: translate(-1px, -1px); box-shadow: 7px 7px 0 var(--ink); }
+    .action:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--ink); }
+    .action:focus-visible, .candle-button:focus-visible, .music-toggle:focus-visible, .music-volume:focus-visible {
       outline: 3px solid var(--teal);
+      outline-offset: 3px;
     }
     .signature {
       width: min(100%, 580px);
@@ -368,8 +322,50 @@
       transform: translate(-50%, -50%);
       animation: wish-pop 1.35s ease-out forwards;
     }
-    .cake.bounce {
-      animation: cake-bounce 0.48s ease-out;
+    .cake.bounce { animation: cake-bounce 0.48s ease-out; }
+
+    /* 轻巧的音乐控制器：手机和电脑均可使用 */
+    .music-control {
+      position: fixed;
+      z-index: 20;
+      right: max(14px, env(safe-area-inset-right));
+      bottom: max(14px, env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 13px;
+      border: 1px solid rgba(201, 139, 139, 0.48);
+      border-radius: 999px;
+      color: #a96870;
+      background: rgba(255, 253, 246, 0.94);
+      box-shadow: 0 5px 18px rgba(75, 53, 53, 0.12);
+      backdrop-filter: blur(8px);
+    }
+    .music-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 2px 0;
+      border: 0;
+      color: inherit;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .music-icon { font-size: 17px; line-height: 1; }
+    .music-volume {
+      width: 76px;
+      height: 4px;
+      accent-color: #d78b91;
+      cursor: pointer;
+    }
+    .music-volume-label {
+      min-width: 28px;
+      color: #8d7b7d;
+      font-size: 11px;
+      text-align: right;
     }
     @keyframes arrive {
       from { opacity: 0; transform: translateY(30px) scale(0.9); }
@@ -404,29 +400,17 @@
       72% { transform: translateY(2px) scale(0.99, 1.01); }
     }
     @media (max-width: 520px) {
-      .page {
-        padding-top: 36px;
-      }
-      h1 {
-        font-size: clamp(34px, 10vw, 46px);
-      }
-      .mobile-break {
-        display: block;
-      }
-      .cake-stage {
-        height: 286px;
-      }
-      .cake {
-        transform-origin: bottom center;
-      }
-      .wish br {
-        display: none;
-      }
+      .page { padding-top: 36px; }
+      h1 { font-size: clamp(34px, 10vw, 46px); }
+      .mobile-break { display: block; }
+      .cake-stage { height: 286px; }
+      .cake { transform-origin: bottom center; }
+      .wish br { display: none; }
+      .music-control { gap: 7px; padding: 8px 10px; }
+      .music-volume { width: 58px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
@@ -465,6 +449,16 @@
     </section>
   </main>
   <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <aside class="music-control" aria-label="生日背景音乐控制">
+    <button class="music-toggle" id="music-toggle" type="button" aria-label="播放生日音乐">
+      <span class="music-icon" aria-hidden="true">♫</span>
+      <span id="music-status">播放音乐</span>
+    </button>
+    <input class="music-volume" id="music-volume" type="range" min="0" max="100" value="35" aria-label="音乐音量">
+    <span class="music-volume-label" id="music-volume-label">35%</span>
+  </aside>
+
   <script>
     (() => {
       const canvas = document.getElementById('confetti');
@@ -476,6 +470,11 @@
       const message = document.getElementById('message');
       const cakeStage = document.getElementById('cake-stage');
       const signature = document.getElementById('signature');
+      const musicToggle = document.getElementById('music-toggle');
+      const musicStatus = document.getElementById('music-status');
+      const musicVolume = document.getElementById('music-volume');
+      const musicVolumeLabel = document.getElementById('music-volume-label');
+
       const colors = ['#f25f5c', '#247b7b', '#ffd166', '#ff9fb2', '#76b041', '#2d2a32'];
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const messages = [
@@ -483,12 +482,225 @@
         '实习的日子或许忙碌，也会遇到辛苦和挑战。愿你在认真照顾他人的同时，也别忘了照顾好自己；愿每一份努力都有收获，每一个平凡的日子都藏着小小的快乐。',
         '愿新的一岁，平安健康，所愿皆有回应；有朋友相伴，也有独处时的自在。愿你温柔而坚定，勇敢去体验、去成长，遇见更多值得期待的美好。嘉茵，二十岁生日快乐！🎂'
       ];
+
       let pieces = [];
       let animationFrame = 0;
-      let audioContext;
       let messageIndex = 0;
       let isTyping = false;
-      const shortWishes = ['好运常伴', '平安喜乐', '每天开心', '心愿成真', '闪闪发光', '万事顺意'];
+
+      // ---------- 背景音乐：钢琴主旋律 + 八音盒点缀 ----------
+      let audioContext = null;
+      let masterGain = null;
+      let musicTimer = null;
+      let musicPlaying = false;
+      let musicVolumeValue = 0.35;
+
+      const BPM = 96;
+      const BEAT = 60 / BPM;
+
+      // 祝你生日快乐（Happy Birthday）完整旋律，C 大调
+      const melody = [
+        ['G4', 1], ['G4', 0.5], ['A4', 0.5], ['G4', 1], ['C5', 1], ['B4', 2],
+        ['G4', 1], ['G4', 0.5], ['A4', 0.5], ['G4', 1], ['D5', 1], ['C5', 2],
+        ['G4', 1], ['G4', 0.5], ['G5', 0.5], ['E5', 1], ['C5', 1], ['B4', 1], ['A4', 2],
+        ['F5', 1], ['F5', 0.5], ['E5', 0.5], ['C5', 1], ['D5', 1], ['C5', 2]
+      ];
+
+      const NOTES = {
+        C3: 130.81, G3: 196.00, A3: 220.00, F3: 174.61,
+        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+        G4: 392.00, A4: 440.00, B4: 493.88,
+        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99
+      };
+
+      // 每小节一个柔和和弦，低音与中音交替，避免盖过主旋律
+      const chordBars = [
+        { bass: 'C3', chord: ['C4', 'E4', 'G4'] },
+        { bass: 'G3', chord: ['B4', 'D5', 'G4'] },
+        { bass: 'C3', chord: ['C4', 'E4', 'G4'] },
+        { bass: 'F3', chord: ['A3', 'C4', 'F4'] },
+        { bass: 'C3', chord: ['C4', 'E4', 'G4'] },
+        { bass: 'G3', chord: ['B4', 'D5', 'G4'] }
+      ];
+
+      function ensureAudio() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          musicStatus.textContent = '浏览器不支持音频';
+          return false;
+        }
+
+        if (!audioContext) {
+          audioContext = new AudioContextClass();
+          masterGain = audioContext.createGain();
+          masterGain.gain.value = musicVolumeValue;
+          masterGain.connect(audioContext.destination);
+        }
+        return true;
+      }
+
+      function pianoNote(freq, start, duration, level) {
+        const fundamental = audioContext.createOscillator();
+        const harmonic = audioContext.createOscillator();
+        const noteGain = audioContext.createGain();
+        const harmonicGain = audioContext.createGain();
+
+        fundamental.type = 'triangle';
+        fundamental.frequency.setValueAtTime(freq, start);
+        harmonic.type = 'sine';
+        harmonic.frequency.setValueAtTime(freq * 2, start);
+
+        // 柔和的起音和自然衰减，模拟钢琴触键后的余音
+        noteGain.gain.setValueAtTime(0.0001, start);
+        noteGain.gain.exponentialRampToValueAtTime(Math.max(level, 0.0002), start + 0.018);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, start + Math.max(duration, 0.08));
+
+        harmonicGain.gain.setValueAtTime(level * 0.18, start);
+        harmonicGain.gain.exponentialRampToValueAtTime(0.0001, start + Math.max(duration * 0.72, 0.08));
+
+        fundamental.connect(noteGain);
+        harmonic.connect(harmonicGain);
+        harmonicGain.connect(noteGain);
+        noteGain.connect(masterGain);
+
+        fundamental.start(start);
+        harmonic.start(start);
+        fundamental.stop(start + duration + 0.04);
+        harmonic.stop(start + duration + 0.04);
+      }
+
+      function musicBoxNote(freq, start, duration, level) {
+        const oscillator = audioContext.createOscillator();
+        const overtone = audioContext.createOscillator();
+        const noteGain = audioContext.createGain();
+        const overtoneGain = audioContext.createGain();
+
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(freq, start);
+        overtone.type = 'sine';
+        overtone.frequency.setValueAtTime(freq * 3.01, start);
+
+        noteGain.gain.setValueAtTime(0.0001, start);
+        noteGain.gain.exponentialRampToValueAtTime(Math.max(level, 0.0002), start + 0.012);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, start + Math.max(duration, 0.08));
+
+        overtoneGain.gain.setValueAtTime(level * 0.12, start);
+        overtoneGain.gain.exponentialRampToValueAtTime(0.0001, start + Math.max(duration * 0.5, 0.06));
+
+        oscillator.connect(noteGain);
+        overtone.connect(overtoneGain);
+        overtoneGain.connect(noteGain);
+        noteGain.connect(masterGain);
+
+        oscillator.start(start);
+        overtone.start(start);
+        oscillator.stop(start + duration + 0.04);
+        overtone.stop(start + duration + 0.04);
+      }
+
+      function scheduleBirthdayMelody() {
+        if (!musicPlaying || !audioContext) return;
+
+        const start = audioContext.currentTime + 0.10;
+        let offset = 0;
+
+        melody.forEach(([note, beats], index) => {
+          const duration = beats * BEAT;
+          const freq = NOTES[note];
+
+          // 钢琴承担主旋律
+          pianoNote(freq, start + offset, duration * 0.88, 0.16);
+
+          // 八音盒在部分音符上做高八度点缀
+          if (index % 2 === 0 || index === melody.length - 1) {
+            musicBoxNote(freq * 2, start + offset + 0.025, duration * 0.58, 0.045);
+          }
+
+          offset += duration;
+        });
+
+        // 伴奏按 4 拍一小节铺开，轻柔地托住旋律
+        const barDuration = BEAT * 4;
+        chordBars.forEach((bar, index) => {
+          const barStart = start + index * barDuration;
+
+          pianoNote(NOTES[bar.bass], barStart, barDuration * 0.82, 0.075);
+          bar.chord.forEach((note, noteIndex) => {
+            pianoNote(
+              NOTES[note],
+              barStart + 0.035 + noteIndex * 0.018,
+              barDuration * 0.68,
+              0.035
+            );
+          });
+        });
+
+        // 总旋律为 24 拍；结束后留半拍空隙再循环
+        const totalDuration = offset + BEAT * 0.5;
+        musicTimer = window.setTimeout(
+          scheduleBirthdayMelody,
+          totalDuration * 1000
+        );
+      }
+
+      async function playBirthdayTune() {
+        if (musicPlaying) return;
+        if (!ensureAudio()) return;
+
+        try {
+          await audioContext.resume();
+          musicPlaying = true;
+          masterGain.gain.cancelScheduledValues(audioContext.currentTime);
+          masterGain.gain.setTargetAtTime(musicVolumeValue, audioContext.currentTime, 0.12);
+          musicStatus.textContent = '音乐播放中';
+          musicToggle.setAttribute('aria-label', '暂停生日音乐');
+          scheduleBirthdayMelody();
+        } catch (error) {
+          musicPlaying = false;
+          musicStatus.textContent = '点击播放音乐';
+          console.warn('生日音乐启动失败：', error);
+        }
+      }
+
+      function pauseBirthdayTune() {
+        musicPlaying = false;
+        if (musicTimer) {
+          window.clearTimeout(musicTimer);
+          musicTimer = null;
+        }
+
+        if (audioContext && masterGain) {
+          masterGain.gain.cancelScheduledValues(audioContext.currentTime);
+          masterGain.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.035);
+          window.setTimeout(() => {
+            if (!musicPlaying && audioContext && audioContext.state === 'running') {
+              audioContext.suspend();
+            }
+          }, 180);
+        }
+
+        musicStatus.textContent = '音乐已暂停';
+        musicToggle.setAttribute('aria-label', '播放生日音乐');
+      }
+
+      musicToggle.addEventListener('click', () => {
+        if (musicPlaying) pauseBirthdayTune();
+        else playBirthdayTune();
+      });
+
+      musicVolume.addEventListener('input', () => {
+        musicVolumeValue = Number(musicVolume.value) / 100;
+        musicVolumeLabel.textContent = `${musicVolume.value}%`;
+
+        if (masterGain && audioContext) {
+          masterGain.gain.setTargetAtTime(
+            musicPlaying ? musicVolumeValue : 0.0001,
+            audioContext.currentTime,
+            0.04
+          );
+        }
+      });
+
       function resizeCanvas() {
         const ratio = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.floor(window.innerWidth * ratio);
@@ -497,6 +709,7 @@
         canvas.style.height = `${window.innerHeight}px`;
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       }
+
       function createConfetti(amount = 130) {
         const originX = window.innerWidth / 2;
         const originY = Math.min(window.innerHeight * 0.68, window.innerHeight - 100);
@@ -517,6 +730,7 @@
         cancelAnimationFrame(animationFrame);
         drawConfetti();
       }
+
       function drawConfetti() {
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
         let active = false;
@@ -544,31 +758,7 @@
           ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
         }
       }
-      function playBirthdayTune() {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return;
-        audioContext = audioContext || new AudioContext();
-        const notes = [
-          ['G4', 0.22], ['G4', 0.12], ['A4', 0.34], ['G4', 0.34], ['C5', 0.34], ['B4', 0.65],
-          ['G4', 0.22], ['G4', 0.12], ['A4', 0.34], ['G4', 0.34], ['D5', 0.34], ['C5', 0.65]
-        ];
-        const frequencies = { G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33 };
-        let start = audioContext.currentTime + 0.05;
-        notes.forEach(([note, duration]) => {
-          const oscillator = audioContext.createOscillator();
-          const gain = audioContext.createGain();
-          oscillator.type = 'triangle';
-          oscillator.frequency.value = frequencies[note];
-          gain.gain.setValueAtTime(0.0001, start);
-          gain.gain.exponentialRampToValueAtTime(0.13, start + 0.025);
-          gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-          oscillator.connect(gain);
-          gain.connect(audioContext.destination);
-          oscillator.start(start);
-          oscillator.stop(start + duration + 0.04);
-          start += duration + 0.045;
-        });
-      }
+
       function typeMessage(text, onComplete) {
         isTyping = true;
         celebrateButton.hidden = true;
@@ -588,6 +778,7 @@
         };
         revealCharacter();
       }
+
       function revealCake() {
         cakeStage.classList.remove('is-hidden');
         cakeStage.classList.add('revealed');
@@ -595,8 +786,8 @@
         signature.hidden = false;
         celebrateButton.hidden = true;
         if (!prefersReducedMotion.matches) createConfetti(160);
-        playBirthdayTune();
       }
+
       function revealNextMessage() {
         if (isTyping || messageIndex >= messages.length) return;
         const currentMessage = messages[messageIndex];
@@ -611,6 +802,7 @@
           }
         });
       }
+
       function popWish(x, y) {
         const pop = document.createElement('span');
         pop.className = 'wish-pop';
@@ -620,11 +812,13 @@
         document.body.appendChild(pop);
         window.setTimeout(() => pop.remove(), 1400);
       }
+
       function bounceCake() {
         cake.classList.remove('bounce');
         void cake.offsetWidth;
         cake.classList.add('bounce');
       }
+
       candle.addEventListener('click', () => {
         const isOut = candle.classList.toggle('out');
         candle.setAttribute('aria-label', isOut ? '点击重新点亮蜡烛' : '点击吹灭蜡烛');
@@ -632,12 +826,19 @@
         if (isOut && !prefersReducedMotion.matches) createConfetti(90);
         bounceCake();
       });
-      celebrateButton.addEventListener('click', revealNextMessage);
+
+      // 第一次点击祝福按钮时启动音乐，满足浏览器对音频播放的交互要求
+      celebrateButton.addEventListener('click', () => {
+        playBirthdayTune();
+        revealNextMessage();
+      });
+
       document.addEventListener('pointerdown', (event) => {
-        if (event.target.closest('button')) return;
+        if (event.target.closest('button, input')) return;
         popWish(event.clientX, event.clientY);
         if (event.target.closest('.cake')) bounceCake();
       });
+
       window.addEventListener('resize', resizeCanvas, { passive: true });
       resizeCanvas();
     })();
